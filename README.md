@@ -1,6 +1,6 @@
 # Traffic Speed Forecasting (PEMS04)
 
-> **Team hackathon project.** Built in one day (8:00–15:30) at the *AI Hackathon: Traffic Speed Estimation*, University Center of Illizi, Algeria (2026), by a team of 5: me (team lead) and four first-year computer science students. We had no prior machine-learning experience, so we built on a pre-trained model and simple, well-tested statistics, with AI-assisted development. The pipeline was cleaned up and documented after the event.
+> **Team hackathon project.** Built in one day (8:00–15:30) at the *AI Hackathon: Traffic Speed Estimation*, University Center of Illizi, Algeria (19 November 2026, four days after NASA Space Apps), by a team of 5: me (team lead) and four first-year computer science students. We had no prior machine-learning experience, so we built on a pre-trained model and simple, well-tested statistics, with AI-assisted development. The pipeline was cleaned up and documented after the event.
 
 Forecasts the **future speed** of 307 freeway detectors 5, 15, 30 and 60 minutes ahead
 from the previous hour of speed, flow and occupancy. It covers the full pipeline:
