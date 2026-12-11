@@ -7,7 +7,7 @@ setup_log.txt
 data/raw/
 data/interim/
 data/processed*/
-models*/
+/models*/
 outputs/predictions*/
 *_quickdev/
 
@@ -21,3 +21,5 @@ CODEX_REVIEW_PROMPT.md
 .refact/
 .claude/
 reports/codex/
+CLAUDE.md
+START_HERE.md

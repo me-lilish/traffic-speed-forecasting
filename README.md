@@ -36,7 +36,7 @@ Ridge / gradient boosting / GRU models, and a Streamlit dashboard of saved resul
 ## Project structure
 
 ```
-CLAUDE.md, README.md, requirements.txt, requirements-lock.txt, setup.ps1, pytest.ini
+README.md, requirements.txt, requirements-lock.txt, setup.ps1, pytest.ini
 run_pipeline.py            download -> inspect -> prepare -> train -> evaluate
 app.py                     Streamlit dashboard (reads saved artifacts only)
 config/config.yaml         every parameter (split, horizons, models, quick-dev)
