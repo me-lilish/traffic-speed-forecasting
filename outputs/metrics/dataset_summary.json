@@ -1,0 +1,472 @@
+{
+  "files": {
+    "series": {
+      "columns": {
+        "timestep": "int32",
+        "flow": "list<element: double>",
+        "occupancy": "list<element: double>",
+        "speed": "list<element: double>"
+      },
+      "num_rows": 16992,
+      "num_row_groups": 1,
+      "file_metadata_keys": [],
+      "bytes": 20354128
+    },
+    "edges": {
+      "columns": {
+        "from_id": "int32",
+        "to_id": "int32",
+        "cost": "double"
+      },
+      "num_rows": 340,
+      "num_row_groups": 1,
+      "file_metadata_keys": [],
+      "bytes": 5877
+    },
+    "sensors": {
+      "exists": false
+    }
+  },
+  "label": "computed from raw files by src/data/inspection.py",
+  "download_manifest": {
+    "repo_id": "Davidham3/pems-stsgcn",
+    "subset": "PEMS04",
+    "retrieved_utc": "2026-11-19T11:47:25+00:00",
+    "remote_files_in_repo": 12,
+    "remote_all_files": [
+      {
+        "path": ".gitattributes",
+        "size": 2504
+      },
+      {
+        "path": "PEMS03/PEMS03_edges.parquet",
+        "size": 6962
+      },
+      {
+        "path": "PEMS03/PEMS03_sensors.parquet",
+        "size": 4489
+      },
+      {
+        "path": "PEMS03/PEMS03_series.parquet",
+        "size": 11622229
+      },
+      {
+        "path": "PEMS04/PEMS04_edges.parquet",
+        "size": 5877
+      },
+      {
+        "path": "PEMS04/PEMS04_series.parquet",
+        "size": 20354128
+      },
+      {
+        "path": "PEMS07/PEMS07_edges.parquet",
+        "size": 14551
+      },
+      {
+        "path": "PEMS07/PEMS07_series.parquet",
+        "size": 33728294
+      },
+      {
+        "path": "PEMS08/PEMS08_edges.parquet",
+        "size": 4459
+      },
+      {
+        "path": "PEMS08/PEMS08_series.parquet",
+        "size": 11956120
+      },
+      {
+        "path": "README.md",
+        "size": 3060
+      },
+      {
+        "path": "metadata.json",
+        "size": 2250
+      }
+    ],
+    "remote_subset_files": [
+      {
+        "path": "PEMS04/PEMS04_edges.parquet",
+        "size": 5877
+      },
+      {
+        "path": "PEMS04/PEMS04_series.parquet",
+        "size": 20354128
+      }
+    ],
+    "optional_files_missing_on_hub": [
+      "PEMS04/PEMS04_sensors.parquet"
+    ],
+    "downloaded": {
+      "PEMS04/PEMS04_series.parquet": {
+        "path": "data/raw/PEMS04/PEMS04_series.parquet",
+        "bytes": 20354128,
+        "sha256": "39de0b3d83ece4543c9bd500e692dbe983cce5e6c1648dd7895b27222de2413d"
+      },
+      "PEMS04/PEMS04_edges.parquet": {
+        "path": "data/raw/PEMS04/PEMS04_edges.parquet",
+        "bytes": 5877,
+        "sha256": "6f5dff5f034b9f3c18fecfa4f0f28eef88209d9d861ffc06c01aa960095a1449"
+      },
+      "README.md": {
+        "path": "data/raw/README.md",
+        "bytes": 3060,
+        "sha256": "8988d38da20016ed7ce785c08631fb5d244a4dce0ce8d588176dead50f6dd721"
+      },
+      "metadata.json": {
+        "path": "data/raw/metadata.json",
+        "bytes": 2250,
+        "sha256": "0de9d7bf75d77a05b00ac45c561ad16873052da4d99dd85744943271a10432c4"
+      }
+    }
+  },
+  "series_columns": [
+    "timestep",
+    "flow",
+    "occupancy",
+    "speed"
+  ],
+  "vector_lengths": {
+    "flow": [
+      307
+    ],
+    "occupancy": [
+      307
+    ],
+    "speed": [
+      307
+    ]
+  },
+  "non_vector_columns": {
+    "timestep": {
+      "dtype": "int32",
+      "first": "0",
+      "last": "16991"
+    }
+  },
+  "shape": {
+    "T": 16992,
+    "N": 307,
+    "C": 3,
+    "channels_order_in_project": [
+      "speed",
+      "flow",
+      "occupancy"
+    ]
+  },
+  "expected": {
+    "T": 16992,
+    "N": 307
+  },
+  "dims_match_docs": true,
+  "first_record": {
+    "speed": [
+      67.9,
+      68.4,
+      68.2,
+      66.3,
+      65.4
+    ],
+    "flow": [
+      62.0,
+      56.0,
+      90.0,
+      32.0,
+      19.0
+    ],
+    "occupancy": [
+      0.0077,
+      0.0112,
+      0.0143,
+      0.0074,
+      0.0073
+    ]
+  },
+  "last_record": {
+    "speed": [
+      67.0,
+      68.7,
+      65.2,
+      67.0,
+      65.4
+    ],
+    "flow": [
+      74.0,
+      71.0,
+      64.0,
+      43.0,
+      10.0
+    ],
+    "occupancy": [
+      0.0098,
+      0.0166,
+      0.0127,
+      0.009,
+      0.0063
+    ]
+  },
+  "channel_stats": {
+    "speed": {
+      "n": 5216544,
+      "nan": 0,
+      "zeros": 0,
+      "negative": 0,
+      "mean": 63.47060709759341,
+      "std": 8.35570088616917,
+      "percentiles": {
+        "min": 3.0,
+        "p0.1": 9.899999618530273,
+        "p1": 22.799999237060547,
+        "p5": 48.79999923706055,
+        "p25": 62.5,
+        "p50": 65.5999984741211,
+        "p75": 67.80000305175781,
+        "p95": 70.0,
+        "p99": 72.19999694824219,
+        "p99.9": 75.69999694824219,
+        "max": 85.19999694824219
+      },
+      "iqr_outliers_3x": 232783,
+      "n_unique": 817,
+      "frac_non_integer": 0.8985096262966439
+    },
+    "flow": {
+      "n": 5216544,
+      "nan": 0,
+      "zeros": 82935,
+      "negative": 0,
+      "mean": 211.7007794815878,
+      "std": 158.06843264852427,
+      "percentiles": {
+        "min": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 15.0,
+        "p25": 81.0,
+        "p50": 180.0,
+        "p75": 319.0,
+        "p95": 508.0,
+        "p99": 632.0,
+        "p99.9": 758.0,
+        "max": 919.0
+      },
+      "iqr_outliers_3x": 0,
+      "n_unique": 893,
+      "frac_non_integer": 0.0
+    },
+    "occupancy": {
+      "n": 5216544,
+      "nan": 0,
+      "zeros": 83044,
+      "negative": 0,
+      "mean": 0.05283676611925459,
+      "std": 0.049470116046723855,
+      "percentiles": {
+        "min": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.004399999976158142,
+        "p25": 0.021299999207258224,
+        "p50": 0.04430000111460686,
+        "p75": 0.06909999996423721,
+        "p95": 0.12690000236034393,
+        "p99": 0.27230000495910645,
+        "p99.9": 0.42554569944743365,
+        "max": 0.7716000080108643
+      },
+      "iqr_outliers_3x": 102242,
+      "n_unique": 5707,
+      "frac_non_integer": 0.9840806480305735
+    }
+  },
+  "constant_runs_12plus": {
+    "speed": {
+      "min_run_len": 12,
+      "sensors_with_runs": 70,
+      "values_in_runs": 49915,
+      "longest_run_steps": 306
+    },
+    "flow": {
+      "min_run_len": 12,
+      "sensors_with_runs": 73,
+      "values_in_runs": 50396,
+      "longest_run_steps": 408
+    },
+    "occupancy": {
+      "min_run_len": 12,
+      "sensors_with_runs": 69,
+      "values_in_runs": 50647,
+      "longest_run_steps": 408
+    }
+  },
+  "zero_speed": {
+    "count": 0,
+    "with_zero_flow": 0,
+    "with_zero_occupancy": 0
+  },
+  "zero_flow": {
+    "count": 82935,
+    "with_zero_occupancy": 82914,
+    "speed_when_flow_zero": {
+      "n": 82935,
+      "nan": 0,
+      "zeros": 0,
+      "negative": 0,
+      "mean": 68.02626976926899,
+      "std": 2.4684163027064305,
+      "percentiles": {
+        "min": 6.199999809265137,
+        "p0.1": 38.900001525878906,
+        "p1": 59.29999923706055,
+        "p5": 64.80000305175781,
+        "p25": 67.80000305175781,
+        "p50": 68.19999694824219,
+        "p75": 69.0,
+        "p95": 71.0,
+        "p99": 71.30000305175781,
+        "p99.9": 72.69999694824219,
+        "max": 74.9000015258789
+      },
+      "iqr_outliers_3x": 2854,
+      "n_unique": 235,
+      "frac_non_integer": 0.8262132995719539
+    },
+    "sensors_affected": 169,
+    "steps_with_all_sensors_zero_flow": 0,
+    "interpretation": "Speed is never 0 and never missing, even when flow and occupancy are 0, so speed at those points cannot be a measurement of passing vehicles; it is most likely PeMS-imputed/default speed."
+  },
+  "all_channels_unchanged_vs_previous_step": {
+    "count": 86426,
+    "fraction": 0.016568649008854467
+  },
+  "speed_decimals": {
+    "frac_values_on_0.1_grid": 1.0
+  },
+  "all_channels_zero": {
+    "count": 0,
+    "steps_with_any": 0
+  },
+  "sensors_constant_speed": 0,
+  "channel_plausibility": {
+    "speed_median_in_mph_freeway_range_40_75": true,
+    "occupancy_within_0_1": true,
+    "flow_mostly_integer_counts": true,
+    "corr_speed_occupancy": -0.8253168333999028,
+    "corr_flow_occupancy": 0.6144102453991178
+  },
+  "temporal": {
+    "step_index_column": {
+      "column": "timestep",
+      "dtype": "int32",
+      "first": 0,
+      "last": 16991,
+      "is_0_to_T_minus_1_consecutive": true,
+      "meaning": "integer step index (NOT a date/clock timestamp)"
+    },
+    "datetime_column_present": false,
+    "autocorr_at_lags": {
+      "144": -0.3888928038592681,
+      "288": 0.7177856680550174,
+      "432": -0.44975275501626216,
+      "1008": -0.43030677093687664,
+      "2016": 0.7689292537660303
+    },
+    "autocorr_peak_in_200_400": 288,
+    "autocorr_peak_in_1800_2100": 2016,
+    "interpretation": "A dominant peak at lag 288 (= 24 h at 5 min) supports the documented 5-min interval and contiguous, ordered rows. Absolute dates/clock times are NOT in the files and are not used.",
+    "days_equivalent": 59.0
+  },
+  "edges": {
+    "columns": {
+      "from_id": "int32",
+      "to_id": "int32",
+      "cost": "float64"
+    },
+    "n_edges": 340,
+    "id_min": 0,
+    "id_max": 306,
+    "n_nodes_in_edges": 307,
+    "ids_within_sensor_axis": true,
+    "self_loops": 0,
+    "duplicate_pairs": 0,
+    "pairs_with_reverse_edge_present": 0,
+    "isolated_sensors": 0,
+    "first_rows": [
+      {
+        "from_id": 73,
+        "to_id": 5,
+        "cost": 352.6
+      },
+      {
+        "from_id": 5,
+        "to_id": 154,
+        "cost": 347.2
+      },
+      {
+        "from_id": 154,
+        "to_id": 263,
+        "cost": 392.9
+      },
+      {
+        "from_id": 263,
+        "to_id": 56,
+        "cost": 440.8
+      },
+      {
+        "from_id": 56,
+        "to_id": 96,
+        "cost": 374.6
+      }
+    ],
+    "cost_stats": {
+      "n": 340,
+      "nan": 0,
+      "zeros": 0,
+      "negative": 0,
+      "mean": 410.30058823529413,
+      "std": 257.13967227652273,
+      "percentiles": {
+        "min": 3.2,
+        "p0.1": 4.7255,
+        "p1": 43.458000000000006,
+        "p5": 152.33499999999998,
+        "p25": 328.775,
+        "p50": 367.15,
+        "p75": 422.3,
+        "p95": 805.0400000000002,
+        "p99": 1293.7070000000006,
+        "p99.9": 2703.1843000000017,
+        "max": 2712.1
+      },
+      "iqr_outliers_3x": 26,
+      "n_unique": 323,
+      "frac_non_integer": 0.9176470588235294
+    },
+    "connected_components": 12,
+    "largest_component": 237,
+    "degree": {
+      "mean": 2.214983713355049,
+      "max": 7,
+      "zero": 0
+    }
+  },
+  "sensors": {
+    "exists": false
+  },
+  "figures": [
+    "channel_correlation.png",
+    "channel_distributions.png",
+    "daily_phase_profile.png",
+    "network_graph.png",
+    "sensor_comparison.png",
+    "speed_autocorrelation.png",
+    "speed_first_week.png",
+    "speed_over_time.png",
+    "test_actual_vs_pred.png",
+    "test_error_distribution.png",
+    "test_example_largest_drop.png",
+    "test_example_typical.png",
+    "test_horizon_comparison.png",
+    "test_per_sensor.png",
+    "test_residuals.png"
+  ]
+}

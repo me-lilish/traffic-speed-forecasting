@@ -1,0 +1,24 @@
+{
+  "download": {
+    "ok": true,
+    "seconds": 1.1
+  },
+  "inspect": {
+    "ok": true,
+    "seconds": 9.4
+  },
+  "prepare": {
+    "ok": true,
+    "seconds": 1.4
+  },
+  "train": {
+    "ok": true,
+    "seconds": 986.9
+  },
+  "evaluate": {
+    "ok": true,
+    "seconds": 73.1
+  },
+  "total_seconds": 1071.9,
+  "mode": "FINAL"
+}

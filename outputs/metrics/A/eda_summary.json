@@ -1,0 +1,154 @@
+{
+  "dataset": "Smart Mobility Traffic Dataset (Ziya, Kaggle)",
+  "rows": 5000,
+  "columns": [
+    "Timestamp",
+    "Latitude",
+    "Longitude",
+    "Vehicle_Count",
+    "Traffic_Speed_kmh",
+    "Road_Occupancy_%",
+    "Traffic_Light_State",
+    "Weather_Condition",
+    "Accident_Report",
+    "Sentiment_Score",
+    "Ride_Sharing_Demand",
+    "Parking_Availability",
+    "Emission_Levels_g_km",
+    "Energy_Consumption_L_h",
+    "Traffic_Condition"
+  ],
+  "dtypes": {
+    "Timestamp": "str",
+    "Latitude": "float64",
+    "Longitude": "float64",
+    "Vehicle_Count": "int64",
+    "Traffic_Speed_kmh": "float64",
+    "Road_Occupancy_%": "float64",
+    "Traffic_Light_State": "str",
+    "Weather_Condition": "str",
+    "Accident_Report": "int64",
+    "Sentiment_Score": "float64",
+    "Ride_Sharing_Demand": "int64",
+    "Parking_Availability": "int64",
+    "Emission_Levels_g_km": "float64",
+    "Energy_Consumption_L_h": "float64",
+    "Traffic_Condition": "str"
+  },
+  "missing_per_column": {
+    "Timestamp": 0,
+    "Latitude": 0,
+    "Longitude": 0,
+    "Vehicle_Count": 0,
+    "Traffic_Speed_kmh": 0,
+    "Road_Occupancy_%": 0,
+    "Traffic_Light_State": 0,
+    "Weather_Condition": 0,
+    "Accident_Report": 0,
+    "Sentiment_Score": 0,
+    "Ride_Sharing_Demand": 0,
+    "Parking_Availability": 0,
+    "Emission_Levels_g_km": 0,
+    "Energy_Consumption_L_h": 0,
+    "Traffic_Condition": 0
+  },
+  "duplicate_rows": 0,
+  "unique_values": {
+    "Timestamp": 5000,
+    "Latitude": 5000,
+    "Longitude": 5000,
+    "Vehicle_Count": 290,
+    "Traffic_Speed_kmh": 5000,
+    "Road_Occupancy_%": 5000,
+    "Traffic_Light_State": 3,
+    "Weather_Condition": 4,
+    "Accident_Report": 2,
+    "Sentiment_Score": 5000,
+    "Ride_Sharing_Demand": 99,
+    "Parking_Availability": 50,
+    "Emission_Levels_g_km": 5000,
+    "Energy_Consumption_L_h": 5000,
+    "Traffic_Condition": 3
+  },
+  "timestamp_min": "2024-03-01 00:00:00",
+  "timestamp_max": "2024-03-18 08:35:00",
+  "unparseable_timestamps": 0,
+  "unique_timestamps": 5000,
+  "interval_counts": {
+    "0 days 00:05:00": 4999
+  },
+  "target_describe": {
+    "count": 5000.0,
+    "mean": 42.111096176141764,
+    "std": 21.707720112093224,
+    "min": 5.002789464754283,
+    "25%": 23.195751790004106,
+    "50%": 42.19159884334633,
+    "75%": 60.75176046076053,
+    "max": 79.99755567864995
+  },
+  "target_negative_values": 0,
+  "target_lag1_autocorr": 0.0008957342501135473,
+  "corr_with_target": {
+    "Latitude": 0.005283574096680697,
+    "Longitude": -0.01232714562135732,
+    "Vehicle_Count": -0.0034736428471612165,
+    "Road_Occupancy_%": -0.012364881981318923,
+    "Accident_Report": 0.002303773094546149,
+    "Sentiment_Score": 0.010456475825049053,
+    "Ride_Sharing_Demand": -0.018284724977025806,
+    "Parking_Availability": -0.010028765980720318,
+    "Emission_Levels_g_km": -0.006470897082181586,
+    "Energy_Consumption_L_h": -0.013123632713162867
+  },
+  "categorical_counts": {
+    "Traffic_Light_State": {
+      "Yellow": 1726,
+      "Green": 1651,
+      "Red": 1623
+    },
+    "Weather_Condition": {
+      "Rain": 1279,
+      "Snow": 1257,
+      "Fog": 1245,
+      "Clear": 1219
+    },
+    "Traffic_Condition": {
+      "High": 3166,
+      "Medium": 1475,
+      "Low": 359
+    }
+  },
+  "target_mean_by_category": {
+    "Traffic_Light_State": {
+      "Green": 42.18434632783066,
+      "Red": 42.01585314022746,
+      "Yellow": 42.13058832379561
+    },
+    "Weather_Condition": {
+      "Clear": 41.7175782047713,
+      "Fog": 40.9562787490235,
+      "Rain": 42.50816174255903,
+      "Snow": 43.23249573414904
+    },
+    "Traffic_Condition": {
+      "High": 37.86594097534571,
+      "Low": 59.87571742331496,
+      "Medium": 46.899341829013025
+    }
+  },
+  "iqr_outliers": {
+    "Latitude": 0,
+    "Longitude": 0,
+    "Vehicle_Count": 0,
+    "Traffic_Speed_kmh": 0,
+    "Road_Occupancy_%": 0,
+    "Accident_Report": 480,
+    "Sentiment_Score": 0,
+    "Ride_Sharing_Demand": 0,
+    "Parking_Availability": 0,
+    "Emission_Levels_g_km": 0,
+    "Energy_Consumption_L_h": 0
+  },
+  "distinct_coords_rounded_3dp": 4864
+}

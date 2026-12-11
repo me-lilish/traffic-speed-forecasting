@@ -1,0 +1,52 @@
+Reading additional input from stdin...
+OpenAI Codex v0.149.0
+--------
+workdir: C:\Users\Lilish\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\9cee8185-afde-4691-a1ac-2e95b3c0f843\b98b6c4a-6c2d-40a6-95c4-4e05845e5f8c\scratch-2026-11-19-d2947f
+model: gpt-5.6-terra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a1f359-4844-7191-8fd6-044f56cb3dbd
+--------
+user
+# Codex independent review — AI Traffic Speed Estimation (hackathon)
+
+You are an independent, READ-ONLY reviewer. Do not modify any file. Do not run the
+training pipeline (outputs already exist). You may read files and run small read-only
+Python snippets with `C:\Users\Lilish\.venv\Scripts\python.exe` if needed.
+
+## Context
+Goal: supervised regression that *estimates* recorded traffic speed from contextual
+features available at the same timestamp (not forecasting, not per-vehicle speed).
+
+- Dataset A: `data/raw/A/smart_mobility_dataset.csv` (Kaggle ziya07/smart-mobility-traffic-dataset),
+  target `Traffic_Speed_kmh`. `Traffic_Condition` excluded (derived from speed); Lat/Lon excluded.
+- Dataset B: `data/raw/B/Dataset.csv` (Kaggle sravansatapathi/traffic-speed-prediction),
+  target `Speed_Avg` (unit undocumented). `Hour_Of_Day` excluded (inconsistent with Timestamp),
+  time features re-derived from Timestamp.
+- Split: sort by timestamp, 70/15/15 on timestamp boundaries. Models compared on validation
+  (+ TimeSeriesSplit CV on train+val), best refit on train+val, evaluated once on test.
+
+## Files to inspect
+- `src/config.py`, `src/data_loader.py`, `src/feature_engineering.py`, `src/preprocessing.py`,
+  `src/train.py`, `src/evaluate.py`, `src/eda.py`, `src/predict.py`, `run_pipeline.py`, `app.py`
+- Results: `reports/pipeline_summary.md`, `outputs/metrics/*/test_metrics.json`,
+  `outputs/metrics/*/model_comparison.csv`, `outputs/metrics/*/eda_summary.json`
+
+## Review tasks
+A. Dataset/ML: Is the target correct? Leakage risks? Are features legitimate at prediction
+   time? Is the evaluation method appropriate (chronological split, CV, baselines)?
+B. Code: bugs, preprocessing fitted outside train, wrong feature transforms, time-split
+   mistakes, wrong metric formulas, reproducibility, organisation, train/inference
+   feature mismatch in `src/predict.py` / `app.py`.
+C. Results: metrics computed correctly? Baseline comparison fair? Interpretation and
+   claims in `reports/pipeline_summary.md` consistent with the numbers?
+
+## Output format
+A numbered list of findings. For each: severity (critical/high/medium/low), file and
+line/function, the problem, evidence, and a concrete suggested fix. Then a short overall
+verdict. Be concise; do not pad with praise. If something is fine, say so in one line.
+ERROR: You've hit your usage limit. Upgrade to Plus to continue using Codex (https://chatgpt.com/explore/plus), or try again at Nov 26th, 2026 11:09 AM.
+ERROR: You've hit your usage limit. Upgrade to Plus to continue using Codex (https://chatgpt.com/explore/plus), or try again at Nov 26th, 2026 11:09 AM.

@@ -1,0 +1,77 @@
+[12:09:14] ===== pipeline start: mode=FINAL steps=['download', 'inspect', 'prepare', 'train', 'evaluate'] =====
+[12:09:15] download: {"PEMS04/PEMS04_series.parquet": {"path": "data/raw/PEMS04/PEMS04_series.parquet", "bytes": 20354128, "sha256": "39de0b3d83ece4543c9bd500e692dbe983cce5e6c1648dd7895b27222de2413d"}, "PEMS04/PEMS04_edges.parquet": {"path": "data/raw/PEMS04/PEMS04_edges.parquet", "bytes": 5877, "sha256": "6f5dff5f034b9f3c18fecfa4f0f28eef88209d9d861ffc06c01aa960095a1449"}, "README.md": {"path": "data/raw/README.md", "bytes": 3060, "sha256": "8988d38da20016ed7ce785c08631fb5d244a4dce0ce8d588176dead50f6dd721"}, "metadata.json": {"path": "data/raw/metadata.json", "bytes": 2250, "sha256": "0de9d7bf75d77a05b00ac45c561ad16873052da4d99dd85744943271a10432c4"}}
+[12:09:24] inspect: shape={'T': 16992, 'N': 307, 'C': 3, 'channels_order_in_project': ['speed', 'flow', 'occupancy']} dims_match_docs=True
+[12:09:24] loaded series tensor (16992, 307, 3) channels=('speed', 'flow', 'occupancy'), edges=340
+[12:09:24] cleaning: {'n_values': 5216544, 'speed_nan_before': 0, 'speed_out_of_range': 0, 'flow_negative': 0, 'occupancy_out_of_range': 0, 'imputed_input_values': 0}
+[12:09:24] split boundaries: {'T': 16992, 'train': (0, 11894), 'val': (11894, 14443), 'test': (14443, 16992)}
+[12:09:24]   train: {'raw_steps': 11894, 'prediction_times': 11871, 'first_t': 11, 'last_t': 11881, 'first_target_t': 12, 'last_target_t': 11893, 'discarded_vs_raw_steps': 23}
+[12:09:24]   val: {'raw_steps': 2549, 'prediction_times': 2538, 'first_t': 11893, 'last_t': 14430, 'first_target_t': 11894, 'last_target_t': 14442, 'discarded_vs_raw_steps': 11}
+[12:09:24]   test: {'raw_steps': 2549, 'prediction_times': 2538, 'first_t': 14442, 'last_t': 16979, 'first_target_t': 14443, 'last_target_t': 16991, 'discarded_vs_raw_steps': 11}
+[12:09:25] graph validation (train steps only): {'n_edges_used': 340, 'median_corr_connected': 0.4960740236262964, 'median_corr_random_pairs': 0.3279022472394063, 'fraction_edges_with_reverse': 0.0, 'distance_units': 'metres (dataset card: cost = road distance in metres)', 'direction_treatment': 'undirected (symmetrised); neighbours on both sides used', 'mapping_supported': True}
+[12:09:30] features (50): ['speed_lag11', 'speed_lag10', 'speed_lag9', 'speed_lag8', 'speed_lag7', 'speed_lag6', 'speed_lag5', 'speed_lag4', 'speed_lag3', 'speed_lag2', 'speed_lag1', 'speed_lag0', 'flow_lag11', 'flow_lag10', 'flow_lag9', 'flow_lag8', 'flow_lag7', 'flow_lag6', 'flow_lag5', 'flow_lag4', 'flow_lag3', 'flow_lag2', 'flow_lag1', 'flow_lag0', 'occupancy_lag11', 'occupancy_lag10', 'occupancy_lag9', 'occupancy_lag8', 'occupancy_lag7', 'occupancy_lag6', 'occupancy_lag5', 'occupancy_lag4', 'occupancy_lag3', 'occupancy_lag2', 'occupancy_lag1', 'occupancy_lag0', 'speed_mean', 'speed_std', 'speed_min', 'speed_d1', 'speed_d3', 'speed_dL', 'sensor_mean_speed', 'sensor_std_speed', 'day_sin', 'day_cos', 'week_sin', 'week_cos', 'nbr_speed', 'nbr_minus_own']
+[12:09:30] windows: train=3,644,397 val=779,166 test=779,166
+[12:09:31] val matrix (779166, 50) built in 1s
+[12:09:43] ridge: 3,644,397 rows, alphas=[100.0, 100.0, 100.0, 100.0] (12s)
+[12:09:44] training hgb on 600,000 sampled train windows
+[12:10:00]     hgb h=1 lr=0.05: val MAE=0.8940 iters=300 (15s)
+[12:10:12]     hgb h=1 lr=0.1: val MAE=0.8947 iters=220 (11s)
+[12:10:27]     hgb h=3 lr=0.05: val MAE=1.3744 iters=300 (15s)
+[12:10:42]     hgb h=3 lr=0.1: val MAE=1.3700 iters=300 (15s)
+[12:10:57]     hgb h=6 lr=0.05: val MAE=1.7552 iters=300 (16s)
+[12:11:11]     hgb h=6 lr=0.1: val MAE=1.7437 iters=300 (14s)
+[12:11:26]     hgb h=12 lr=0.05: val MAE=2.1539 iters=300 (15s)
+[12:11:40]     hgb h=12 lr=0.1: val MAE=2.1255 iters=300 (14s)
+[12:11:55] training hgb_nospatial on 600,000 sampled train windows
+[12:12:11]     hgb h=1 lr=0.05: val MAE=0.8949 iters=280 (15s)
+[12:12:25]     hgb h=1 lr=0.1: val MAE=0.8949 iters=261 (14s)
+[12:12:43]     hgb h=3 lr=0.05: val MAE=1.3746 iters=300 (18s)
+[12:12:58]     hgb h=3 lr=0.1: val MAE=1.3709 iters=300 (15s)
+[12:13:15]     hgb h=6 lr=0.05: val MAE=1.7577 iters=300 (17s)
+[12:13:29]     hgb h=6 lr=0.1: val MAE=1.7491 iters=300 (14s)
+[12:13:46]     hgb h=12 lr=0.05: val MAE=2.1588 iters=300 (17s)
+[12:14:02]     hgb h=12 lr=0.1: val MAE=2.1311 iters=300 (16s)
+[12:14:18] training gru (torch CPU)
+[12:14:51]     gru epoch 1: train L1(scaled)=0.1976 val MAE(mean over h)=1.5821 (31s)
+[12:15:23]     gru epoch 2: train L1(scaled)=0.1855 val MAE(mean over h)=1.5446 (32s)
+[12:15:57]     gru epoch 3: train L1(scaled)=0.1815 val MAE(mean over h)=1.5215 (34s)
+[12:16:27]     gru epoch 4: train L1(scaled)=0.1792 val MAE(mean over h)=1.5118 (30s)
+[12:16:56]     gru epoch 5: train L1(scaled)=0.1777 val MAE(mean over h)=1.5027 (29s)
+[12:17:25]     gru epoch 6: train L1(scaled)=0.1768 val MAE(mean over h)=1.5000 (29s)
+[12:17:54]     gru epoch 7: train L1(scaled)=0.1761 val MAE(mean over h)=1.4978 (29s)
+[12:18:23]     gru epoch 8: train L1(scaled)=0.1754 val MAE(mean over h)=1.4926 (29s)
+[12:18:52]     gru epoch 9: train L1(scaled)=0.1748 val MAE(mean over h)=1.4967 (29s)
+[12:19:21]     gru epoch 10: train L1(scaled)=0.1746 val MAE(mean over h)=1.4831 (29s)
+[12:19:53]     gru epoch 11: train L1(scaled)=0.1742 val MAE(mean over h)=1.4816 (31s)
+[12:20:23]     gru epoch 12: train L1(scaled)=0.1734 val MAE(mean over h)=1.4824 (30s)
+[12:20:52]     gru epoch 13: train L1(scaled)=0.1731 val MAE(mean over h)=1.4759 (29s)
+[12:21:21]     gru epoch 14: train L1(scaled)=0.1731 val MAE(mean over h)=1.4835 (29s)
+[12:21:50]     gru epoch 15: train L1(scaled)=0.1722 val MAE(mean over h)=1.4795 (29s)
+[12:21:56] validation-selected model per horizon: {'1': 'gru', '3': 'gru', '6': 'gru', '12': 'gru'}
+[12:21:58] TEST evaluation (run once) of: persistence, moving_average, ['ridge', 'hgb', 'hgb_nospatial', 'gru']
+[12:22:35] 
+         model  minutes    MAE   RMSE     R2   MAPE   WAPE  MAE_vs_persistence_pct  val_selected
+   persistence        5 1.0382 1.9613 0.9497 1.9080 1.6426                  0.0000         False
+   persistence       15 1.6526 3.4096 0.8478 3.2052 2.6146                  0.0000         False
+   persistence       30 2.1995 4.8224 0.6956 4.4886 3.4801                  0.0000         False
+   persistence       60 2.9873 6.6608 0.4191 6.4359 4.7268                  0.0000         False
+moving_average        5 1.8786 4.1271 0.7771 3.9473 2.9721                 80.9435         False
+moving_average       15 2.2152 4.9294 0.6820 4.7356 3.5049                 34.0486         False
+moving_average       30 2.6325 5.8954 0.5451 5.7464 4.1651                 19.6833         False
+moving_average       60 3.3269 7.3476 0.2931 7.4477 5.2640                 11.3655         False
+         ridge        5 1.0211 1.8874 0.9534 1.9147 1.6156                 -1.6451         False
+         ridge       15 1.6319 3.2264 0.8638 3.2972 2.5820                 -1.2490         False
+         ridge       30 2.1961 4.4472 0.7411 4.7567 3.4746                 -0.1573         False
+         ridge       60 2.9776 5.8032 0.5591 6.8598 4.7114                 -0.3253         False
+           hgb        5 0.9484 1.7834 0.9584 1.7547 1.5006                 -8.6466         False
+           hgb       15 1.4631 2.9446 0.8865 2.9464 2.3149                -11.4632         False
+           hgb       30 1.8636 3.8672 0.8042 4.0079 2.9486                -15.2714         False
+           hgb       60 2.2485 4.5893 0.7242 5.0286 3.5577                -24.7339         False
+ hgb_nospatial        5 0.9496 1.7872 0.9582 1.7593 1.5024                 -8.5357         False
+ hgb_nospatial       15 1.4645 2.9557 0.8857 2.9459 2.3171                -11.3808         False
+ hgb_nospatial       30 1.8676 3.8873 0.8022 4.0214 2.9549                -15.0918         False
+ hgb_nospatial       60 2.2588 4.6297 0.7194 5.0585 3.5741                -24.3873         False
+           gru        5 0.9384 1.7955 0.9578 1.7453 1.4847                 -9.6123          True
+           gru       15 1.4275 3.0127 0.8812 2.8435 2.2586                -13.6162          True
+           gru       30 1.7966 3.9812 0.7925 3.8644 2.8426                -18.3198          True
+           gru       60 2.1644 4.8157 0.6963 5.0296 3.4246                -27.5485          True
+[12:22:49] ===== pipeline done in 814.7s =====

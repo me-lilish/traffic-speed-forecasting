@@ -1,0 +1,83 @@
+{
+  "dataset": "Traffic Speed Prediction (Sravan Satapathi, Kaggle)",
+  "rows": 1344,
+  "columns": [
+    "Timestamp",
+    "Volume",
+    "Speed_Avg",
+    "Hour_Of_Day",
+    "Day_Of_Week"
+  ],
+  "dtypes": {
+    "Timestamp": "str",
+    "Volume": "float64",
+    "Speed_Avg": "float64",
+    "Hour_Of_Day": "int64",
+    "Day_Of_Week": "str"
+  },
+  "missing_per_column": {
+    "Timestamp": 0,
+    "Volume": 0,
+    "Speed_Avg": 0,
+    "Hour_Of_Day": 0,
+    "Day_Of_Week": 0
+  },
+  "duplicate_rows": 0,
+  "unique_values": {
+    "Timestamp": 1344,
+    "Volume": 432,
+    "Speed_Avg": 1144,
+    "Hour_Of_Day": 24,
+    "Day_Of_Week": 7
+  },
+  "timestamp_min": "2024-05-01 00:30:00",
+  "timestamp_max": "2024-05-29 00:00:00",
+  "unparseable_timestamps": 0,
+  "unique_timestamps": 1344,
+  "interval_counts": {
+    "0 days 00:30:00": 1343
+  },
+  "target_describe": {
+    "count": 1344.0,
+    "mean": 45.13940900297619,
+    "std": 7.76861577783261,
+    "min": 1.1055,
+    "25%": 45.112899999999996,
+    "50%": 46.818,
+    "75%": 48.50585,
+    "max": 56.1585
+  },
+  "target_negative_values": 0,
+  "target_lag1_autocorr": 0.5265317996463256,
+  "corr_with_target": {
+    "Volume": -0.677752102353688,
+    "Hour_Of_Day": -0.037667067077083886
+  },
+  "categorical_counts": {
+    "Day_Of_Week": {
+      "Wednesday": 192,
+      "Thursday": 192,
+      "Friday": 192,
+      "Saturday": 192,
+      "Sunday": 192,
+      "Monday": 192,
+      "Tuesday": 192
+    }
+  },
+  "target_mean_by_category": {
+    "Day_Of_Week": {
+      "Friday": 45.8379671875,
+      "Monday": 41.86729739583333,
+      "Saturday": 45.62307604166667,
+      "Sunday": 45.442033854166674,
+      "Thursday": 45.93322916666667,
+      "Tuesday": 46.032923437499996,
+      "Wednesday": 45.239335937499995
+    }
+  },
+  "iqr_outliers": {
+    "Volume": 124,
+    "Speed_Avg": 138,
+    "Hour_Of_Day": 0
+  }
+}

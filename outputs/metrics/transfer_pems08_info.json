@@ -1,0 +1,32 @@
+{
+  "label": "TRANSFER PEMS04->PEMS08 (zero-shot, test split of PEMS08)",
+  "T": 17856,
+  "N": 170,
+  "boundaries": {
+    "T": 17856,
+    "train": [
+      0,
+      12499
+    ],
+    "val": [
+      12499,
+      15177
+    ],
+    "test": [
+      15177,
+      17856
+    ]
+  },
+  "test_prediction_times": 2668,
+  "test_windows": 453560,
+  "cleaning": {
+    "n_values": 3035520,
+    "speed_nan_before": 0,
+    "speed_out_of_range": 0,
+    "flow_negative": 0,
+    "occupancy_out_of_range": 0,
+    "imputed_input_values": 0
+  },
+  "flow_max": 1147.0,
+  "pems04_flow_max_train_range": 919.0
+}

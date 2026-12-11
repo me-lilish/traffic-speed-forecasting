@@ -1,0 +1,212 @@
+[
+  {
+    "file": "free_flow.csv",
+    "rule": "speed >= 60 at t and |change in 60 min| < 2 mph",
+    "matching_windows": 473299,
+    "sensor": 7,
+    "day_in_cycle": 1,
+    "step_in_day": 42,
+    "t": 14442,
+    "speed_now": 69.3,
+    "actual": {
+      "+5min": 68.9,
+      "+15min": 69.1,
+      "+30min": 68.4,
+      "+60min": 69.3
+    },
+    "predicted": {
+      "persistence": {
+        "+5min": 69.3,
+        "+15min": 69.3,
+        "+30min": 69.3,
+        "+60min": 69.3
+      },
+      "moving_average": {
+        "+5min": 68.8,
+        "+15min": 68.8,
+        "+30min": 68.8,
+        "+60min": 68.8
+      },
+      "hgb_nospatial": {
+        "+5min": 69.0,
+        "+15min": 68.8,
+        "+30min": 69.1,
+        "+60min": 69.1
+      },
+      "gru": {
+        "+5min": 69.1,
+        "+15min": 69.1,
+        "+30min": 69.2,
+        "+60min": 69.2
+      }
+    }
+  },
+  {
+    "file": "slowdown.csv",
+    "rule": "speed >= 55 at t, drops 10-25 mph within 60 min",
+    "matching_windows": 12361,
+    "sensor": 62,
+    "day_in_cycle": 1,
+    "step_in_day": 68,
+    "t": 14468,
+    "speed_now": 72.6,
+    "actual": {
+      "+5min": 71.6,
+      "+15min": 71.3,
+      "+30min": 63.4,
+      "+60min": 57.7
+    },
+    "predicted": {
+      "persistence": {
+        "+5min": 72.6,
+        "+15min": 72.6,
+        "+30min": 72.6,
+        "+60min": 72.6
+      },
+      "moving_average": {
+        "+5min": 69.7,
+        "+15min": 69.7,
+        "+30min": 69.7,
+        "+60min": 69.7
+      },
+      "hgb_nospatial": {
+        "+5min": 71.6,
+        "+15min": 70.7,
+        "+30min": 67.8,
+        "+60min": 64.1
+      },
+      "gru": {
+        "+5min": 71.8,
+        "+15min": 70.8,
+        "+30min": 69.5,
+        "+60min": 67.0
+      }
+    }
+  },
+  {
+    "file": "breakdown.csv",
+    "rule": "speed >= 55 at t, drops more than 25 mph within 60 min",
+    "matching_windows": 7072,
+    "sensor": 106,
+    "day_in_cycle": 2,
+    "step_in_day": 63,
+    "t": 14751,
+    "speed_now": 73.2,
+    "actual": {
+      "+5min": 71.2,
+      "+15min": 68.9,
+      "+30min": 63.6,
+      "+60min": 38.9
+    },
+    "predicted": {
+      "persistence": {
+        "+5min": 73.2,
+        "+15min": 73.2,
+        "+30min": 73.2,
+        "+60min": 73.2
+      },
+      "moving_average": {
+        "+5min": 71.5,
+        "+15min": 71.5,
+        "+30min": 71.5,
+        "+60min": 71.5
+      },
+      "hgb_nospatial": {
+        "+5min": 72.1,
+        "+15min": 70.7,
+        "+30min": 61.0,
+        "+60min": 43.4
+      },
+      "gru": {
+        "+5min": 72.5,
+        "+15min": 70.5,
+        "+30min": 64.9,
+        "+60min": 48.3
+      }
+    }
+  },
+  {
+    "file": "recovery.csv",
+    "rule": "speed < 40 at t, recovers by more than 15 mph within 60 min",
+    "matching_windows": 11506,
+    "sensor": 83,
+    "day_in_cycle": 1,
+    "step_in_day": 76,
+    "t": 14476,
+    "speed_now": 36.7,
+    "actual": {
+      "+5min": 33.6,
+      "+15min": 38.6,
+      "+30min": 61.3,
+      "+60min": 66.6
+    },
+    "predicted": {
+      "persistence": {
+        "+5min": 36.7,
+        "+15min": 36.7,
+        "+30min": 36.7,
+        "+60min": 36.7
+      },
+      "moving_average": {
+        "+5min": 58.7,
+        "+15min": 58.7,
+        "+30min": 58.7,
+        "+60min": 58.7
+      },
+      "hgb_nospatial": {
+        "+5min": 34.4,
+        "+15min": 36.2,
+        "+30min": 34.2,
+        "+60min": 53.6
+      },
+      "gru": {
+        "+5min": 34.2,
+        "+15min": 34.2,
+        "+30min": 40.2,
+        "+60min": 56.3
+      }
+    }
+  },
+  {
+    "file": "lasting_jam.csv",
+    "rule": "speed < 40 at t and |change in 60 min| < 5 mph",
+    "matching_windows": 10445,
+    "sensor": 300,
+    "day_in_cycle": 1,
+    "step_in_day": 86,
+    "t": 14486,
+    "speed_now": 24.2,
+    "actual": {
+      "+5min": 21.9,
+      "+15min": 21.4,
+      "+30min": 22.0,
+      "+60min": 24.1
+    },
+    "predicted": {
+      "persistence": {
+        "+5min": 24.2,
+        "+15min": 24.2,
+        "+30min": 24.2,
+        "+60min": 24.2
+      },
+      "moving_average": {
+        "+5min": 30.4,
+        "+15min": 30.4,
+        "+30min": 30.4,
+        "+60min": 30.4
+      },
+      "hgb_nospatial": {
+        "+5min": 23.5,
+        "+15min": 20.9,
+        "+30min": 20.6,
+        "+60min": 26.3
+      },
+      "gru": {
+        "+5min": 24.0,
+        "+15min": 23.4,
+        "+30min": 23.7,
+        "+60min": 30.2
+      }
+    }
+  }
+]

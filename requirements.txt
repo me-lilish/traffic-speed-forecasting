@@ -1,0 +1,17 @@
+# Core (required). Versions pinned to the ones verified in this project.
+numpy==1.26.4
+pandas==2.2.3
+pyarrow==17.0.0
+scikit-learn==1.5.2
+scipy==1.14.1
+joblib==1.4.2
+pyyaml==6.0.2
+huggingface_hub==0.26.2
+matplotlib==3.9.2
+plotly==5.24.1
+streamlit==1.40.1
+networkx==3.4.2
+pytest==8.3.3
+# Optional advanced model (GRU). Installed separately by setup.ps1 from the
+# PyTorch CPU wheel index; the pipeline runs without it (see config models.gru.enabled).
+# torch==2.5.1+cpu

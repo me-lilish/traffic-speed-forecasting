@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+setup_log.txt
+# Raw PeMS-derived data is not redistributed by this project
+data/raw/
+data/interim/
+data/processed*/
+models*/
+outputs/predictions*/
+*_quickdev/
+
+# video page uploads / outputs
+outputs/video/
+
+# local copies / tooling
+/traffic-speed-forecasting/
+*.zip
+CODEX_REVIEW_PROMPT.md

@@ -1,0 +1,72 @@
+{
+  "label": "VS13 Citroen C4 Picasso, calibrate-on-train / test-on-valid (dataset split)",
+  "lines": [
+    0.72,
+    0.88
+  ],
+  "clips": 23,
+  "clips_measured": 23,
+  "calibrated_distance_m": 17.261,
+  "d_eff_spread_train_m": {
+    "min": 16.93,
+    "median": 17.26,
+    "max": 18.47,
+    "cv_pct": 2.5
+  },
+  "test_valid": {
+    "n": 5,
+    "MAE": 1.241,
+    "RMSE": 1.524,
+    "R2": 0.994,
+    "MAPE": 1.786,
+    "WAPE": 1.847,
+    "mape_excluded": 0
+  },
+  "train_in_sample": {
+    "n": 18,
+    "MAE": 0.842,
+    "RMSE": 1.151,
+    "R2": 0.997,
+    "MAPE": 1.546,
+    "WAPE": 1.234,
+    "mape_excluded": 0
+  },
+  "not_measured": [],
+  "max_abs_error_valid_kmh": 2.85,
+  "leave_one_out_all_clips": {
+    "n": 23,
+    "MAE_kmh": 1.0,
+    "RMSE_kmh": 1.3,
+    "MAPE_pct": 1.711,
+    "bias_kmh": -0.196,
+    "max_abs_error_kmh": 2.846,
+    "share_within_2kmh": 0.826,
+    "share_within_3kmh": 1.0,
+    "approx_95pct_band_kmh": 2.576,
+    "errors_kmh": [
+      0.77,
+      -2.37,
+      -2.3,
+      -1.18,
+      0.21,
+      0.32,
+      -1.01,
+      0.18,
+      -2.68,
+      -0.29,
+      0.06,
+      1.29,
+      -0.39,
+      0.64,
+      1.45,
+      -0.45,
+      -1.01,
+      0.3,
+      0.44,
+      -0.36,
+      -1.7,
+      0.75,
+      2.85
+    ]
+  }
+}

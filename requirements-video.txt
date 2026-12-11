@@ -1,0 +1,9 @@
+# Optional "Video Speed" dashboard page (vehicle detection + tracking). Needs torch (CPU).
+# setup.ps1 installs torchvision 0.20.1 from the PyTorch CPU index first, then this file.
+# numpy and opencv are pinned so the forecasting stack stays on numpy 1.26.4.
+numpy==1.26.4
+opencv-python==4.10.0.84
+ultralytics==8.3.40
+lap==0.5.12
+imageio==2.36.0
+imageio-ffmpeg==0.5.1
