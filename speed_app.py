@@ -1,6 +1,6 @@
 """AI Video Speed Trap -- a focused dashboard: upload a road video, get every vehicle's speed.
 
-Start:  double-click "Start Speed Trap.bat"   (or: .\\.venv\\Scripts\\streamlit.exe run speed_app.py)
+Start:  double-click "start_speed_trap.bat"   (or: .\\.venv\\Scripts\\streamlit.exe run speed_app.py)
 
 How it works: a pretrained detector (YOLOv8n) finds cars, motorcycles, buses and trucks in
 each frame, a tracker (ByteTrack) follows each one, and its speed is the real distance

@@ -36,23 +36,26 @@ Ridge / gradient boosting / GRU models, and a Streamlit dashboard of saved resul
 ## Project structure
 
 ```
-README.md, requirements.txt, requirements-lock.txt, setup.ps1, pytest.ini
-run_pipeline.py            download -> inspect -> prepare -> train -> evaluate
-app.py                     Streamlit dashboard (reads saved artifacts only)
+run_pipeline.py            main pipeline: download -> inspect -> prepare -> train -> evaluate
+app.py                     Streamlit dashboard of the saved forecasting results
+speed_app.py               "AI Video Speed Trap" page (vehicle speed from video)
+start_speed_trap.bat       double-click launcher for speed_app.py (Windows)
+setup.ps1                  creates .venv and installs the requirements
+requirements*.txt          core, pinned (lock) and optional video dependencies
 config/config.yaml         every parameter (split, horizons, models, quick-dev)
-data/raw|interim|processed raw files (unchanged) and processed tensor/scalers
 src/data/                  download.py, loading.py, inspection.py, preprocessing.py
 src/features/              build_features.py
-src/models/                baselines.py, train.py, evaluate.py, predict.py
-src/visualization/         plots.py, results_tables.py
-src/models/custom_input.py forecast from a user-supplied 1-hour window
+src/models/                baselines.py, train.py, evaluate.py, predict.py, custom_input.py
 src/vision/                vehicle_speed.py (detect, track, speed trap), synthetic.py (test video)
+src/visualization/         plots.py, results_tables.py
+src/tools/                 one-off scripts: demo clips, forecast samples, PEMS08 transfer test, video checks
 src/utils/                 config.py, reproducibility.py
-models/                    ridge.joblib, hgb.joblib, hgb_nospatial.joblib, gru.pt,
-                           vision/yolov8n.pt (downloaded on first use)
-outputs/figures|metrics|predictions
+src/*.py                   older flat modules from the hackathon day, still used by predict.py and tests/verify.py
+samples/your_own_data/     small example CSVs to try the custom-input forecast
+outputs/figures|plots|metrics   saved charts and result tables
 reports/                   DATASET_ANALYSIS, TECHNICAL_REPORT, RESULTS, PRESENTATION_OUTLINE, SELF_REVIEW
-tests/                     pytest suite (46 tests)
+tests/                     pytest suite (57 tests)
+data/, models/             created locally by setup.ps1 / run_pipeline.py (not in the repository)
 ```
 
 ## Setup (Windows, PowerShell, CPU only)
